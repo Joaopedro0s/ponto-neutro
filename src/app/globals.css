@@ -201,12 +201,66 @@
   }
 }
 
+/* Slogan do login revelado por linha (components/line-reveal.tsx) */
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+.line-word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .line-reveal .line-word {
+    transform: translateY(110%);
+  }
+  .line-reveal.is-ready .line-word {
+    transform: none;
+    transition: transform 250ms var(--ease-snappy) calc(var(--line, 0) * 40ms);
+  }
+}
+
+/* Campo do login: borda de acento se desenha embaixo no foco */
+.field-draw {
+  position: relative;
+}
+.field-draw::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-snappy);
+  pointer-events: none;
+}
+.field-draw:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Barras do painel desenhando da esquerda para a direita */
+@keyframes bar-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-draw {
+  transform-origin: left;
+  animation: bar-draw 250ms var(--ease-snappy) 150ms both;
+}
+
 /* Quem pede menos movimento não vê animação nem transição */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important; /* cascatas não seguram o conteúdo escondido */
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

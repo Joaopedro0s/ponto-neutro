@@ -32,15 +32,17 @@ export function LoginForm() {
       <form action={formAction} noValidate className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="email">E-mail</Label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            defaultValue={state.email}
-            aria-invalid={!!state.fieldErrors?.email}
-            aria-describedby={state.fieldErrors?.email ? "email-erro" : undefined}
-          />
+          <div className="field-draw">
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              defaultValue={state.email}
+              aria-invalid={!!state.fieldErrors?.email}
+              aria-describedby={state.fieldErrors?.email ? "email-erro" : undefined}
+            />
+          </div>
           {state.fieldErrors?.email && (
             <p id="email-erro" className="text-sm text-danger-fg">
               {state.fieldErrors.email}
@@ -49,14 +51,16 @@ export function LoginForm() {
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="password">Senha</Label>
-          <Input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            aria-invalid={!!state.fieldErrors?.password}
-            aria-describedby={state.fieldErrors?.password ? "senha-erro" : undefined}
-          />
+          <div className="field-draw">
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              aria-invalid={!!state.fieldErrors?.password}
+              aria-describedby={state.fieldErrors?.password ? "senha-erro" : undefined}
+            />
+          </div>
           {state.fieldErrors?.password && (
             <p id="senha-erro" className="text-sm text-danger-fg">
               {state.fieldErrors.password}
