@@ -36,9 +36,13 @@ function Change({ value, label, points = false }: { value: number | null; label:
 }
 
 // Cartão de indicador: no celular, dois por linha (o faturamento ocupa a linha inteira).
-function Kpi({ label, children, footer, spark, wide = false }: { label: string; children: React.ReactNode; footer: React.ReactNode; spark: number[]; wide?: boolean }) {
+// Entrada em cascata (tw-animate-css): `index` atrasa 40 ms por cartão.
+function Kpi({ label, children, footer, spark, index, wide = false }: { label: string; children: React.ReactNode; footer: React.ReactNode; spark: number[]; index: number; wide?: boolean }) {
   return (
-    <Card className={cn("flex min-w-0 flex-col gap-1.5 p-4 sm:gap-2 sm:p-5", wide && "col-span-2")}>
+    <Card
+      className={cn("flex min-w-0 flex-col gap-1.5 p-4 animate-in fade-in slide-in-from-bottom-2 fill-mode-both sm:gap-2 sm:p-5", wide && "col-span-2")}
+      style={{ animationDelay: `${index * 40}ms` }}
+    >
       <dt className="eyebrow">{label}</dt>
       <dd className="font-display text-4xl font-semibold tracking-wide sm:text-5xl">{children}</dd>
       <dd>{footer}</dd>
@@ -78,7 +82,7 @@ export default async function DashboardPage() {
 
       <dl className="grid grid-cols-2 gap-3 xl:grid-cols-6">
         <Kpi
-          label="Faturamento do mês"
+          label="Faturamento do mês" index={0}
           wide
           spark={d.weeks.map((w) => w.total)}
           footer={<Change value={delta(d.revenue.current, d.revenue.previous)} label={`vs. ${formatBRL(d.revenue.previous)}`} />}
@@ -86,14 +90,14 @@ export default async function DashboardPage() {
           <CountUp value={d.revenue.current} format="brl" />
         </Kpi>
         <Kpi
-          label="Orçamentos aprovados"
+          label="Orçamentos aprovados" index={1}
           spark={d.weeks.map((w) => w.approvals)}
           footer={<Change value={delta(d.approvedQuotes.current, d.approvedQuotes.previous)} label={`vs. ${d.approvedQuotes.previous} no mês anterior`} />}
         >
           <CountUp value={d.approvedQuotes.current} format="int" />
         </Kpi>
         <Kpi
-          label="Taxa de aprovação"
+          label="Taxa de aprovação" index={2}
           spark={d.approvalPerWeek}
           footer={
             <Change
@@ -106,7 +110,7 @@ export default async function DashboardPage() {
           {rateNow === null ? "—" : <CountUp value={rateNow} format="pct" />}
         </Kpi>
         <Kpi
-          label="Agendamentos hoje"
+          label="Agendamentos hoje" index={3}
           spark={d.perDay.map((p) => p.count)}
           footer={
             closedToday ? (
@@ -118,7 +122,7 @@ export default async function DashboardPage() {
         >
           <CountUp value={d.appointmentsToday.current} format="int" />
         </Kpi>
-        <Kpi label="Veículos na oficina" spark={d.inShopPerDay} footer={<p className="text-sm text-muted-foreground">{ready} pronto{ready === 1 ? "" : "s"} para retirada</p>}>
+        <Kpi label="Veículos na oficina" index={4} spark={d.inShopPerDay} footer={<p className="text-sm text-muted-foreground">{ready} pronto{ready === 1 ? "" : "s"} para retirada</p>}>
           <CountUp value={d.inShop.length} format="int" />
         </Kpi>
       </dl>
@@ -244,7 +248,7 @@ export default async function DashboardPage() {
                       </span>
                     </div>
                     <div className="h-2 rounded-full bg-surface-2" aria-hidden="true">
-                      <div className={cn("h-2 rounded-full", STATUS_BAR[s])} style={{ width: `${pct}%` }} />
+                      <div className={cn("bar-draw h-2 rounded-full", STATUS_BAR[s])} style={{ width: `${pct}%` }} />
                     </div>
                   </li>
                 );
@@ -267,7 +271,7 @@ export default async function DashboardPage() {
                         <span className="tabular-nums text-muted-foreground">{s.count}</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-surface-2" aria-hidden="true">
-                        <div className="h-1.5 rounded-full bg-primary" style={{ width: `${(s.count / topMax) * 100}%` }} />
+                        <div className="bar-draw h-1.5 rounded-full bg-primary" style={{ width: `${(s.count / topMax) * 100}%` }} />
                       </div>
                     </div>
                   </li>

@@ -243,12 +243,24 @@
   transform: scaleX(1);
 }
 
+/* Barras do painel desenhando da esquerda para a direita */
+@keyframes bar-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-draw {
+  transform-origin: left;
+  animation: bar-draw 250ms var(--ease-snappy) 150ms both;
+}
+
 /* Quem pede menos movimento não vê animação nem transição */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important; /* cascatas não seguram o conteúdo escondido */
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

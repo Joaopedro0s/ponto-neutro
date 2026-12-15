@@ -44,14 +44,15 @@ export function RevenueChart({ data }: { data: { label: string; total: number; p
   );
 }
 
-/** Minigráfico do indicador: só a forma da tendência, sem eixos. */
+/** Minigráfico do indicador: só a forma da tendência, sem eixos; desenha da esquerda para a direita. */
 export function Sparkline({ values }: { values: number[] }) {
   const data = values.map((v, i) => ({ i, v }));
   return (
     <div className="h-10 w-full min-w-0" aria-hidden="true">
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <AreaChart data={data} margin={{ top: 4, right: 0, left: 0, bottom: 0 }} accessibilityLayer={false}>
-          <Area type="monotone" dataKey="v" stroke={ACCENT} strokeWidth={2} fill="none" isAnimationActive={false} dot={false} />
+          {/* "auto": a Recharts revela da esquerda para a direita e desliga com prefers-reduced-motion */}
+          <Area type="monotone" dataKey="v" stroke={ACCENT} strokeWidth={2} fill="none" isAnimationActive="auto" animationDuration={250} animationEasing="ease-out" dot={false} />
         </AreaChart>
       </ResponsiveContainer>
     </div>
