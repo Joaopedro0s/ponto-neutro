@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { DemoNotice } from "@/components/demo-notice";
+import { LineReveal } from "@/components/line-reveal";
 import { Logo } from "@/components/logo";
 import { getCurrentUser } from "@/lib/auth";
 import { company } from "@/lib/company";
@@ -17,7 +18,7 @@ export default async function LoginPage() {
       <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-4 py-12 sm:px-8 lg:grid-cols-2 lg:gap-24">
         <section aria-label={company.name} className="hidden lg:block">
           <Logo size="lg" />
-          <p className="mt-10 max-w-md font-display text-6xl leading-[0.95] font-bold tracking-wide text-balance uppercase">{company.slogan}</p>
+          <LineReveal text={company.slogan} className="mt-10 max-w-md font-display text-6xl leading-[0.95] font-bold tracking-wide text-balance uppercase" />
           <p className="mt-6 max-w-sm text-base text-muted-foreground">Agenda, orçamentos e ordens de serviço da oficina em um só painel.</p>
         </section>
 
